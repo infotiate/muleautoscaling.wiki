@@ -1,12 +1,8 @@
 # **Autoscaling Mule Runtimes on AWS in Hybrid Environment**
 
-------
-
 > If you are using mule runtimes in a hybrid mode where your mule runtimes running in your own VPC on AWS, then you might be aware of the fact that that the Mulesoft out of the box does not provide capability to utilize AWS auto scaling of mule runtimes  running on EC2 instances. In order to make use of auto scaling on AWS you need to write custom code to register / de-register mule runtime on ec2 instance startup and deploy apps to the newly deployed mule runtimes. Anypoint runtime fabric does provide auto scaling however we found it to be more heavy weight and complex solution.
 
 ## **Infotiate solution for auto scaling mule runtimes on AWS provides following features**
-
-------
 
 - **Register mule runtimes with Anypoint Runtime Manager(ARM) on EC2 instance startup**
 - **Remove mule runtime from ARM in case auto scaling terminates the instance**
@@ -18,17 +14,12 @@
 
 ## **Key Benefits**
 
-------
-
 - With auto scaling support you can build a very dynamic mule runtime environment on AWS using cloud native capabilities such as auto scaling groups, use of spot instances and flexibility to scale up or down your mule runtimes based on the traffic policies
 - Open source - code is available on [github](http://github.com/infotiate/muleautoscaling)
 
 ## **Solution Architecture**
 
-------
-
-![resources/MuleAutoScaling-Architecture-f7bcb447-16e2-4405-8a8f-ad740e541204.jpg](resources/MuleAutoScaling-Architecture-f7bcb447-16e2-4405-8a8f-ad740e541204.jpg)
-
+![Infotiate Mule Auto scaling architecture](https://github.com/infotiate/muleautoscaling/blob/master/MuleAutoScaling-Architecture.jpg)
 > The heart of the solution is the instance user data script and the lambda functions which manage the setup of mule runtime agent, register / de-register mule runtime on ARM and server group and deploy apps from s3 bucket
 
 ### **Instance Launch**
@@ -70,8 +61,6 @@ Cloudwatch event rule fires **muleRemoveServer** on following events defined on 
 
 ### **Security**
 
-------
-
 The solution implements following security measures to secure the overall solution.
 
 - **AWS Secrets Manager** - To store configuration items such as Client ID, Secret or Anypoint user credentials
@@ -87,8 +76,6 @@ The solution implements following security measures to secure the overall soluti
         - Profile
 
 ### **Installation and Technical Support**
-
-------
 
 Please refer to [github page](https://github.com/infotiate/muleautoscaling) for detailed installation instructions
 
