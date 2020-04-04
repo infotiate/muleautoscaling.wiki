@@ -9,7 +9,7 @@
 - **Supports Anypoint connected apps feature to obtain access token to invoke ARM APIs**
 - **Make use of server groups to automatically deploy apps to newly register runtimes**
 - **Solution uses serverless technology - AWS Lambda**
-- **Automated deployment of the solution using AWS SAM templates*
+- **Automated deployment of the solution using AWS SAM templates**
 - **Open source**. Open source version only supports non containerized version of mule runtimes. Please [contact us](mailto:info@infotiate.com) if you need container support for auto scaling
 - **Highly secure** - make use of AWS secrets manager and mule connected apps to obtain access token to invoke ARM APIs.
 
